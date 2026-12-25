@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Muhtarma ❤️</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Poppins:wght@300;400;600&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #1f0c18, #0d050a 70%);
+      color: #fff;
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      padding: 20px 0;
+    }
+
+    /* Ambient floating hearts & balloons */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .float-item {
+      position: absolute;
+      bottom: -60px;
+      animation: floatUp linear infinite;
+      opacity: 0.75;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0; }
+      15% { opacity: 0.85; }
+      100% { transform: translateY(-115vh) rotate(12deg) scale(1.1); opacity: 0; }
+    }
+
+    /* Candlelight Glow */
+    .candle-glow {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      width: 550px;
+      height: 550px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(circle, rgba(255, 175, 90, 0.16), transparent 70%);
+      pointer-events: none;
+      z-index: 1;
+      animation: flicker 3s infinite alternate;
+    }
+    @keyframes flicker {
+      0% { opacity: 0.7; transform: translate(-50%, -50%) scale(0.98); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.04); }
+      100% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
+    }
+
+    /* Screens */
+    .screen {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 720px;
+      padding: 20px;
+      text-align: center;
+      display: none;
+      animation: fadeIn 0.9s ease forwards;
+    }
+    .screen.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1.script {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.8rem, 7vw, 4.4rem);
+      color: #ff9ec4;
+      text-shadow: 0 0 20px rgba(255, 77, 136, 0.6);
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.02rem;
+      color: #f3dce5;
+      margin-bottom: 24px;
+    }
+
+    /* Question Screen */
+    .card-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 158, 196, 0.25);
+      backdrop-filter: blur(12px);
+      padding: 36px 24px;
+      border-radius: 24px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+      margin-bottom: 22px;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 22px;
+      min-height: 85px;
+    }
+
+    .btn {
+      padding: 14px 32px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4d88, #ff85ad);
+      color: #fff;
+      box-shadow: 0 8px 25px rgba(255, 77, 136, 0.5);
+    }
+    #yesBtn:hover {
+      transform: scale(1.08);
+    }
+
+    #noBtn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f3dce5;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    /* Gift Box Screen */
+    .gift-wrapper {
+      cursor: pointer;
+      display: inline-block;
+      margin: 15px auto 10px;
+      animation: bounce 1.8s infinite;
+    }
+    .gift-emoji {
+      font-size: 5.5rem;
+      filter: drop-shadow(0 0 22px rgba(255, 190, 90, 0.6));
+      user-select: none;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    /* Urdu Text Styling */
+    .urdu-box {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      direction: rtl;
+      text-align: center;
+      line-height: 2.3;
+      color: #ffe8d6;
+      font-size: 1.18rem;
+      background: rgba(255, 210, 170, 0.06);
+      border: 1px solid rgba(255, 198, 130, 0.3);
+      border-radius: 20px;
+      padding: 28px 22px;
+      margin: 18px auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .urdu-box h2 {
+      color: #ff9ec4;
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    /* Dua Box */
+    .dua-box {
+      font-family: 'Noto Nastaliq Urdu', serif;
+      direction: rtl;
+      text-align: center;
+      line-height: 2.4;
+      color: #e6fffa;
+      font-size: 1.15rem;
+      background: rgba(120, 220, 200, 0.07);
+      border: 1px solid rgba(150, 235, 215, 0.35);
+      border-radius: 20px;
+      padding: 28px 22px;
+      margin: 18px auto;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+    .dua-box h2 {
+      color: #9ef0d8;
+      font-size: 1.35rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    /* Letter Box */
+    .letter-box {
+      background: rgba(255, 245, 235, 0.06);
+      border: 1px solid rgba(255, 198, 130, 0.3);
+      border-radius: 20px;
+      padding: 30px 24px;
+      margin: 18px auto;
+      line-height: 1.85;
+      color: #fbeee6;
+      text-align: left;
+      box-shadow: 0 10px 35px rgba(0, 0, 0, 0.45);
+    }
+    .letter-box h2 {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.4rem;
+      color: #ffd1a3;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .signature {
+      margin-top: 18px;
+      text-align: right;
+      color: #ff9ec4;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-layer" id="bgLayer"></div>
+  <div class="candle-glow"></div>
+
+  <!-- Screen 1: Interactive Question -->
+  <div class="screen active" id="questionScreen">
+    <div class="card-box">
+      <h1 class="script">Meri Muhtarma</h1>
+      <p class="subtitle">Kya aap meri zindagi ki sab se khoobsurat wajah banengi?</p>
+      <div class="btn-group">
+        <button class="btn" id="yesBtn" onclick="goToGift()">Haan, Hamesha ❤️</button>
+        <button class="btn" id="noBtn" onclick="shrinkNo()">Nahi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Screen 2: Gift Box -->
+  <div class="screen" id="giftScreen">
+    <div class="card-box">
+      <h1 class="script">Ek Chhota Sa Tohfa 🎁</h1>
+      <p class="subtitle">Gift box par click karke apna surprise kholein</p>
+      <div class="gift-wrapper" onclick="openSurprise()">
+        <div class="gift-emoji">🎁</div>
+      </div>
+      <p style="font-size: 0.9rem; color: #ffd1a3; margin-top: 8px;">(Tap to open ✨)</p>
+    </div>
+  </div>
+
+  <!-- Screen 3: Urdu Lines, Letter & Dua -->
+  <div class="screen" id="mainScreen">
+    <h1 class="script">Just For You, Queen ✨</h1>
+
+    <!-- Urdu Lines -->
+    <div class="urdu-box">
+      <h2>چند الفاظ آپ کے نام ❤️</h2>
+      <p>
+        آپ کی مسکراہٹ میرے لیے دنیا کا سب سے حسین سکون ہے،<br>
+        آپ کا ساتھ ہو تو ہر مشکل آسان اور ہر لمحہ خوبصورت لگتا ہے۔<br>
+        دعا ہے کہ آپ کی زندگی ہمیشہ خوشیوں اور روشنی سے بھری رہے۔
+      </p>
+    </div>
+
+    <!-- Letter -->
+    <div class="letter-box">
+      <h2>A Letter for Muhtarma</h2>
+      <p>
+        Meri Muhtarma,<br><br>
+        Aapki muskurahat mere liye sukoon hai aur aapka saath meri sab se badi taaqat. 
+        Chahe din kaisa bhi ho, aapka naam lete hi sab kuch khoobsurat lagne lagta hai. 
+        Yeh chhota sa tohfa sirf aapko yeh yaad dilane ke liye hai ke aap mere liye kitni khaas hain.
+      </p>
+      <div class="signature">Hamesha aapka ❤️</div>
+    </div>
+
+    <!-- Dua -->
+    <div class="dua-box">
+      <h2>میرے دل کی دعا آپ کے لیے 🤲</h2>
+      <p>
+        یا اللہ! میری محترمہ کو ہمیشہ صحت، سکون اور خوشیاں عطا فرما،<br>
+        ان کے ہر نیک خواب اور منزل کو آسان بنا دے،<br>
+        اور انہیں ہمیشہ اپنی رحمت اور حفاظت میں رکھے۔ آمین ثم آمین۔
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Floating hearts & balloons background
+    const bgLayer = document.getElementById('bgLayer');
+    const items = ['🎈', '🎈', '❤️', '💖', '✨', '🎈'];
+    for (let i = 0; i < 22; i++) {
+      const el = document.createElement('span');
+      el.className = 'float-item';
+      const symbol = items[Math.floor(Math.random() * items.length)];
+      el.innerHTML = symbol;
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (symbol === '🎈' ? 24 + Math.random() * 16 : 16 + Math.random() * 10) + 'px';
+      el.style.animationDuration = (7 + Math.random() * 8) + 's';
+      el.style.animationDelay = Math.random() * 6 + 's';
+      bgLayer.appendChild(el);
+    }
+
+    // Shrinking NO button
+    let noScale = 1;
+    let yesScale = 1;
+    function shrinkNo() {
+      const noBtn = document.getElementById('noBtn');
+      const yesBtn = document.getElementById('yesBtn');
+      noScale = Math.max(0.25, noScale - 0.18);
+      yesScale += 0.12;
+      noBtn.style.transform = `scale(${noScale})`;
+      yesBtn.style.transform = `scale(${yesScale})`;
+      if (noScale <= 0.3) {
+        noBtn.style.opacity = '0.4';
+      }
+    }
+
+    // Screen transitions
+    function goToGift() {
+      document.getElementById('questionScreen').classList.remove('active');
+      document.getElementById('giftScreen').classList.add('active');
+    }
+
+    function openSurprise() {
+      document.getElementById('giftScreen').classList.remove('active');
+      document.getElementById('mainScreen').classList.add('active');
+      // Extra celebration balloons & hearts burst
+      for (let i = 0; i < 16; i++) {
+        const burst = document.createElement('span');
+        burst.className = 'float-item';
+        burst.innerHTML = i % 2 === 0 ? '🎉' : '🎈';
+        burst.style.left = (10 + Math.random() * 80) + 'vw';
+        burst.style.fontSize = (24 + Math.random() * 14) + 'px';
+        burst.style.animationDuration = (4 + Math.random() * 4) + 's';
+        bgLayer.appendChild(burst);
+      }
+    }
+  </script>
+</body>
+</html>
