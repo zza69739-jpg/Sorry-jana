@@ -1,75 +1,479 @@
+```html
 <!DOCTYPE html>
-<html lang="ur">
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy New Year 2027 🎊</title>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For BACHAW - Our Special Journey 🌹</title>
 <style>
-body{margin:0;font-family:sans-serif;background:linear-gradient(180deg,#0f0c29,#302b63,#24243e);color:white;text-align:center;overflow-x:hidden}
-.card{background:rgba(255,255,255,0.12);backdrop-filter:blur(10px);max-width:480px;margin:20px auto;padding:28px;border-radius:30px;border:1px solid rgba(255,255,255,0.2);box-shadow:0 15px 40px rgba(0,0,0,.4)}
-h1{font-size:36px;margin:10px 0}h2{font-size:26px;color:#ffd700}
-p{font-size:19px;line-height:1.9;color:#f5f5f5}
-button{background:#ffd700;color:#000;border:none;padding:14px 26px;border-radius:30px;font-size:18px;font-weight:bold;cursor:pointer;margin:8px}
-.btn2{background:transparent;color:white;border:2px solid white}
-.hidden{display:none}
-.urdu{font-size:21px;line-height:2.1;direction:rtl}
-.box{background:rgba(255,255,255,0.15);padding:20px;border-radius:20px;margin-top:15px}
-.big{font-size:23px;font-weight:bold;color:#ffd700}
-.fall{position:fixed;top:-20px;z-index:0;animation:down 4s linear infinite}
-@keyframes down{to{transform:translateY(110vh) rotate(360deg)}}
-.heart{font-size:60px;cursor:pointer}
+:root {
+--bg-gradient: radial-gradient(circle at top, #3d1428 0%, #1a0815 60%, #0d040a 100%);
+--card-bg: rgba(28, 12, 22, 0.88);
+--border-color: rgba(255, 190, 215, 0.22);
+--text-main: #fff4f8;
+--accent-pink: #ff5083;
+--accent-gold: #ffd15c;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+min-height: 100vh;
+background: var(--bg-gradient);
+color: var(--text-main);
+font-family: Georgia, "Times New Roman", serif;
+overflow-x: hidden;
+position: relative;
+padding-bottom: 60px;
+}
+
+/* Floating Balloons & Petals Container */
+.floating-container {
+position: fixed;
+inset: 0;
+pointer-events: none;
+overflow: hidden;
+z-index: 0;
+}
+.floating-item {
+position: absolute;
+bottom: -60px;
+animation: floatUp linear infinite;
+opacity: 0.85;
+}
+@keyframes floatUp {
+0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0; }
+10% { opacity: 0.9; }
+90% { opacity: 0.85; }
+100% { transform: translateY(-110vh) rotate(360deg) scale(1.1); opacity: 0; }
+}
+
+/* Sticky Nav */
+nav {
+position: sticky;
+top: 0;
+z-index: 100;
+background: rgba(13, 4, 10, 0.85);
+backdrop-filter: blur(12px);
+border-bottom: 1px solid var(--border-color);
+padding: 14px 20px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+.nav-brand {
+font-family: system-ui, sans-serif;
+font-weight: 700;
+letter-spacing: 2px;
+color: #ffb5cc;
+font-size: 15px;
+}
+.nav-links {
+display: flex;
+gap: 16px;
+list-style: none;
+font-family: system-ui, sans-serif;
+font-size: 13px;
+}
+.nav-links a {
+color: #e5c0ce;
+text-decoration: none;
+transition: color 0.2s;
+}
+.nav-links a:hover { color: #fff; }
+
+/* Main Wrapper */
+.wrapper {
+position: relative;
+z-index: 1;
+width: min(720px, 92%);
+margin: 30px auto;
+display: flex;
+flex-direction: column;
+gap: 28px;
+}
+
+.card {
+background: var(--card-bg);
+border: 1px solid var(--border-color);
+border-radius: 24px;
+padding: 32px 24px;
+box-shadow: 0 25px 70px rgba(0, 0, 0, 0.6);
+backdrop-filter: blur(12px);
+text-align: center;
+}
+
+.badge {
+display: inline-block;
+font-family: system-ui, sans-serif;
+font-size: 11.5px;
+letter-spacing: 2px;
+text-transform: uppercase;
+color: #ffb5cc;
+background: rgba(255, 93, 143, 0.15);
+border: 1px solid rgba(255, 180, 205, 0.25);
+padding: 6px 14px;
+border-radius: 999px;
+margin-bottom: 14px;
+}
+
+h1 {
+font-size: clamp(28px, 5vw, 40px);
+font-weight: 600;
+color: #ffe6ee;
+margin-bottom: 8px;
+}
+
+.tagline {
+font-family: system-ui, sans-serif;
+font-size: 14.5px;
+color: #e5c0ce;
+margin-bottom: 22px;
+font-style: italic;
+}
+
+/* Letter Box */
+.letter {
+background: #fdf7f2;
+color: #26161d;
+border-radius: 18px;
+padding: 28px 24px;
+text-align: left;
+line-height: 1.85;
+font-size: 16.5px;
+box-shadow: inset 0 0 0 1px rgba(180, 110, 130, 0.2);
+}
+.letter p + p { margin-top: 14px; }
+.sign {
+margin-top: 20px;
+font-style: italic;
+color: #8c2a51;
+font-weight: 600;
+}
+
+/* Grid Sections */
+.grid-2 {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 20px;
+}
+.sub-card {
+background: rgba(255, 255, 255, 0.04);
+border: 1px solid rgba(255, 190, 215, 0.15);
+border-radius: 18px;
+padding: 22px;
+text-align: left;
+}
+.sub-card h3 {
+font-size: 19px;
+color: #ffe6ee;
+margin-bottom: 8px;
+}
+.sub-card p {
+font-family: system-ui, sans-serif;
+font-size: 14px;
+color: #e5c0ce;
+line-height: 1.6;
+}
+
+/* Interactive Gift & Balloons */
+.interactive-box {
+margin: 10px auto;
+width: 180px;
+position: relative;
+cursor: pointer;
+}
+.gift-box {
+width: 120px;
+height: 110px;
+background: linear-gradient(135deg, #e6234e, #b81035);
+margin: 0 auto;
+position: relative;
+border-radius: 8px;
+box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+transition: transform 0.3s ease;
+}
+.gift-box:hover { transform: scale(1.05); }
+.gift-lid {
+width: 132px;
+height: 28px;
+background: linear-gradient(135deg, #f02c59, #c4143d);
+position: absolute;
+top: -20px;
+left: -6px;
+border-radius: 6px;
+transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.ribbon-v {
+width: 20px;
+height: 100%;
+background: var(--accent-gold);
+position: absolute;
+left: 50%;
+transform: translateX(-50%);
+}
+.ribbon-h {
+width: 100%;
+height: 18px;
+background: var(--accent-gold);
+position: absolute;
+top: 42px;
+}
+.bow {
+width: 40px;
+height: 22px;
+background: var(--accent-gold);
+position: absolute;
+top: -38px;
+left: 50%;
+transform: translateX(-50%);
+border-radius: 10px;
+transition: transform 0.6s ease;
+}
+.interactive-box.opened .gift-lid {
+transform: translateY(-55px) rotate(-15deg) scale(0.8);
+opacity: 0;
+}
+.interactive-box.opened .bow {
+transform: translateY(-60px) rotate(20deg) scale(0);
+opacity: 0;
+}
+.interactive-box.opened .gift-box {
+transform: scale(0.9);
+opacity: 0.3;
+pointer-events: none;
+}
+
+.reveal-content {
+display: none;
+margin-top: 20px;
+animation: popIn 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+@keyframes popIn {
+0% { transform: scale(0.6); opacity: 0; }
+100% { transform: scale(1); opacity: 1; }
+}
+
+button {
+border: none;
+border-radius: 12px;
+padding: 12px 24px;
+font-family: system-ui, sans-serif;
+font-size: 14px;
+font-weight: 600;
+cursor: pointer;
+transition: transform 0.2s ease;
+}
+button:hover { transform: translateY(-1px); }
+.btn-rose {
+background: linear-gradient(135deg, #ff5083, #ff7e9e);
+color: #fff;
+box-shadow: 0 4px 15px rgba(255, 80, 131, 0.35);
+}
+
+/* Question Box */
+.question-box {
+display: none;
+margin-top: 18px;
+padding: 20px;
+border-radius: 16px;
+background: rgba(255, 255, 255, 0.05);
+border: 1px solid rgba(255, 190, 215, 0.2);
+}
+.question-box.open { display: block; }
+.actions {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 16px;
+min-height: 80px;
+margin-top: 12px;
+}
+#yesBtn { background: #34d399; color: #052e16; }
+#noBtn { background: #fb7185; color: #fff; }
+
+footer {
+text-align: center;
+margin-top: 40px;
+font-family: system-ui, sans-serif;
+font-size: 13px;
+color: #bfa0ad;
+}
 </style>
 </head>
 <body>
 
-<div id="p1" class="card">
-<h1>Happy New Year 2027 🎊✨</h1>
-<p style="font-size:24px">Jaana! 🎊🪄✨</p>
-<p>Blessed to have you in my life 🥰💞</p>
-<p>Thank you for coming into my life ❤️<br>You mean the whole world to me.</p>
-<button onclick="show('p2')">Aage Dekho 💌 →</button>
+<!-- Floating Balloons & Flowers Background -->
+<div class="floating-container" id="floatingContainer"></div>
+
+<nav>
+<div class="nav-brand">✨ BACHAW &lt;3</div>
+<ul class="nav-links">
+<li><a href="#letterSection">Letter</a></li>
+<li><a href="#journeySection">Journey</a></li>
+<li><a href="#celebrationSection">Balloons & Gifts</a></li>
+<li><a href="#promisesSection">Promises</a></li>
+</ul>
+</nav>
+
+<main class="wrapper">
+<!-- Hero Card -->
+<section class="card">
+<div class="badge">MashaAllah • 2nd Position in 1st Year 🏆</div>
+<h1>BACHAW 🐣</h1>
+<div class="tagline">"Tum meri zindagi ka sab se khoobsurat tohfa ho..."</div>
+
+<div class="letter" id="letterSection">
+<p><strong>Meri Muhtarma,</strong></p>
+<p>Aaj ka din meri zindagi ka sab se khaas din hai. Tumne apni mehnat, raat-raat jaag kar parhne aur be-panah lagan se 1st year mein 2nd position hasil ki hai. Mujhe aaj tum par itna fakhar hai ke lafzon mein bayan nahi ho raha.</p>
+<p>Maine tumhari thakan, tumhari tension aur tumhari har mushkil ko dekha hai, lekin tumne kabhi haar nahi mani. Tum larti rahi aur aaj jeet gayin. Allah tumhe aise hi har manzil par kamyab kare!</p>
+<div class="sign">— Hamesha tumhara fakhar aur hamsafar</div>
+</div>
+</section>
+
+<!-- Journey Card -->
+<section class="card" id="journeySection">
+<div class="badge">Our Journey & Balance</div>
+<h2 style="font-size: 24px; margin-bottom: 18px; color: #ffe6ee;">Balancing Studies & Togetherness 📚❤️</h2>
+<div class="grid-2">
+<div class="sub-card">
+<h3>Mehnat aur Lagan</h3>
+<p>Tumne padhai ke sath-sath apne sapno ko jo waqt diya hai, woh qabil-e-tareef hai. Doctor banne ka safar lamba hai, par mujhe poora yaqeen hai tum har imtehan mein awal rahogi.</p>
+</div>
+<div class="sub-card">
+<h3>Sath aur Hifazat</h3>
+<p>Mushkil waqt mein jab bhi tension hui, humne mil kar samna kiya. Tum akeli nahi ho, main hamesha tumhare sath hun — har kadam par, 2027 aur uske baad bhi.</p>
+</div>
+</div>
+</section>
+
+<!-- Celebration & Gifts Card -->
+<section class="card" id="celebrationSection">
+<div class="badge">Balloons & Special Gifts 🎈🎁</div>
+<h2 style="font-size: 24px; margin-bottom: 12px; color: #ffe6ee;">Tap the Gift Box!</h2>
+<p style="font-family: system-ui, sans-serif; font-size: 13.5px; color: #e5c0ce; margin-bottom: 24px;">
+Aapke liye ek pyara sa surprise tohfa...
+</p>
+
+<div class="interactive-box" id="giftBoxSection">
+<div class="gift-box">
+<div class="bow"></div>
+<div class="gift-lid">
+<div class="ribbon-v" style="height: 28px;"></div>
+</div>
+<div class="ribbon-v"></div>
+<div class="ribbon-h"></div>
+</div>
+<div style="margin-top: 14px; font-family: system-ui, sans-serif; font-size: 13px; font-weight: 600; color: #ffb5cc;">
+🎁 Tap to Open!
+</div>
 </div>
 
-<div id="p2" class="card hidden">
-<h2>Ek Dil Se Baat ✨</h2>
-<p class="urdu">جاناں، نیا سال آ رہا ہے ✨ لوگ نئے سال میں بہت کچھ نیا مانگیں گے، لیکن مجھے تو تمہارا وہی پرانا والا ساتھ چاہیے 🫱🏻‍🫲🏻🥺🎀</p>
-<p>I feel I'm the luckiest person to have you in my life.</p>
-<button class="btn2" onclick="show('p1')">← Back</button>
-<button onclick="show('p3')">Next →</button>
+<div class="reveal-content" id="revealContent">
+<div style="font-size: 64px; margin-bottom: 8px;">💐🌹🎈✨</div>
+<h3 style="font-size: 22px; color: #ffe6ee; margin-bottom: 6px;">MashaAllah Mubarak Ho!</h3>
+<p style="font-family: system-ui, sans-serif; font-size: 14px; color: #ffccd9; font-style: italic; margin-bottom: 18px;">
+Ye phool aur yeh rangin gubare sirf aapki kamyabi ke jashn ke liye hain!
+</p>
+<button class="btn-rose" id="askBtn">Ek Chhota Sa Sawal 💗</button>
 </div>
 
-<div id="p3" class="card hidden">
-<h2>2027 Ke Liye Dua 🤲🏻</h2>
-<p>May Allah open the doors of happiness, success, and prosperity for you in this new year, and grant you everything you prayed for ✨🤲🏻</p>
-<div class="box">✨ 2027 me khushiyan<br>✨ 2027 me kamyabi<br>✨ 2027 me sukoon<br>✨ 2027 me achi yaadein</div>
-<button class="btn2" onclick="show('p2')">← Back</button>
-<button onclick="show('p4')">Next →</button>
+<!-- Question Box -->
+<div class="question-box" id="qBox">
+<h3 id="qText" style="font-size: 19px; color: #ffe6ee; margin-bottom: 8px;">Kya aap hamesha aise hi muskurati rahengi?</h3>
+<div class="actions">
+<button id="yesBtn">Jee Haan</button>
+<button id="noBtn">Nahi</button>
 </div>
+<div id="answer" style="font-family: system-ui, sans-serif; font-size: 14px; color: #ffd4e3; font-weight: 600; margin-top: 10px;"></div>
+</div>
+</section>
 
-<div id="p4" class="card hidden">
-<h2>Ek Wada 🤝❤️</h2>
-<p>Wada karo 2027 mein bhi hamari dosti aur pyar aise hi qaim rahega 🫱🏻‍🫲🏻</p>
-<p>Agar kabhi narazgi ho bhi jaye, to hum baat karke suljha lenge aur ek dusre ko samjhenge 🫂❤️</p>
-<p>Haan, main manta hoon kabhi kabhi mujh se bhi ghaltiyan ho jati hain 😔 Par yaqeen mano, main tumhari boht izzat karta hoon. I miss you so much ❤️</p>
-<button class="btn2" onclick="show('p3')">← Back</button>
-<button onclick="show('p5')">Next →</button>
+<!-- Promises & Prayers Card -->
+<section class="card" id="promisesSection">
+<div class="badge">4 Dedicated Promises 🤲</div>
+<h2 style="font-size: 24px; margin-bottom: 18px; color: #ffe6ee;">Our Future & Prayers</h2>
+<div class="grid-2">
+<div class="sub-card">
+<h3>1. Hamesha Support</h3>
+<p>Jab bhi mushkil waqt aaye, main tumhare sath khada rahunga.</p>
 </div>
+<div class="sub-card">
+<h3>2. Muskurahat</h3>
+<p>Tumhare chehre ki yeh pyari muskurahat kabhi kam nahi hone dunga.</p>
+</div>
+<div class="sub-card">
+<h3>3. Kamyabi ki Dua</h3>
+<p>Har namaz mein tumhari kamyabi aur achhi sehat ki dua hai.</p>
+</div>
+<div class="sub-card">
+<h3>4. 2027 & Beyond</h3>
+<p>Aane wale saalon mein har khushi mil kar celebrate karenge.</p>
+</div>
+</div>
+</section>
+</main>
 
-<div id="p5" class="card hidden">
-<h2>Akhir Me 💕</h2>
-<p class="urdu">نیا سال مبارک ہو میری جان، اللہ ہم دونوں کی محبت اور دوستی ہمیشہ سلامت رکھے۔ آمین ثم آمین 🤲🏻💕</p>
-<p class="big">Happy New Year 2027 🎊<br>Stay Happy, Stay Blessed ✨</p>
-<p>- Tumhara Apna</p>
-<button onclick="sharePage()">Share Karo 🔗</button>
-<p id="msg" style="color:#90EE90"></p>
-<button class="btn2" onclick="show('p1')">Phir Se Dekho ↻</button>
-</div>
+<footer>
+<p>Made with all my love for BACHAW • 2027 & Beyond ✨</p>
+</footer>
 
 <script>
-function show(id){document.querySelectorAll('.card').forEach(c=>c.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);}
-function sharePage(){if(navigator.share){navigator.share({title:'Happy New Year 2027',text:'Tumhare liye ek chhota sa surprise',url:location.href})}else{navigator.clipboard.writeText(location.href);document.getElementById('msg').innerText='Link copy ho gaya!';}}
-let emojis=['🎊','✨','🎆','💖','🎉','⭐','💞'];
-for(let i=0;i<30;i++){let s=document.createElement('div');s.className='fall';s.innerText=emojis[Math.floor(Math.random()*emojis.length)];s.style.left=Math.random()*100+'vw';s.style.fontSize=(14+Math.random()*22)+'px';s.style.animationDelay=(Math.random()*4)+'s';document.body.appendChild(s);}
+// Floating Balloons & Flowers Generator
+const container = document.getElementById('floatingContainer');
+const symbols = ['🎈', '🌸', '🌹', '🌷', '💖', '✨', '🎁'];
+for (let i = 0; i < 24; i++) {
+const el = document.createElement('div');
+el.className = 'floating-item';
+el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+el.style.left = Math.random() * 100 + '%';
+el.style.fontSize = (18 + Math.random() * 16) + 'px';
+el.style.animationDuration = (7 + Math.random() * 7) + 's';
+el.style.animationDelay = (-Math.random() * 10) + 's';
+container.appendChild(el);
+}
+
+// Gift Box Interaction
+const giftBoxSection = document.getElementById('giftBoxSection');
+const revealContent = document.getElementById('revealContent');
+giftBoxSection.addEventListener('click', () => {
+if (!giftBoxSection.classList.contains('opened')) {
+giftBoxSection.classList.add('opened');
+setTimeout(() => {
+giftBoxSection.style.display = 'none';
+revealContent.style.display = 'block';
+}, 600);
+}
+});
+
+// Question Box Toggle & Logic
+const askBtn = document.getElementById('askBtn');
+const qBox = document.getElementById('qBox');
+askBtn.addEventListener('click', () => {
+qBox.classList.toggle('open');
+askBtn.style.display = 'none';
+});
+
+const yesBtn = document.getElementById('yesBtn');
+const noBtn = document.getElementById('noBtn');
+const qText = document.getElementById('qText');
+const answer = document.getElementById('answer');
+let count = 0;
+const lines = [
+'Nahi kyun? Thoda sa muskurayein 🥺',
+'Aapki muskurahat hi meri duniya hai ✨',
+'Aakhri option sirf Jee Haan hi hai! 🌸'
+];
+
+noBtn.addEventListener('click', () => {
+qText.textContent = lines[Math.min(count, lines.length - 1)];
+count++;
+yesBtn.style.transform = `scale(${1 + count * 0.22})`;
+noBtn.style.transform = `scale(${Math.max(0.4, 1 - count * 0.18)})`;
+});
+
+yesBtn.addEventListener('click', () => {
+answer.textContent = 'MashaAllah! Hamesha khush aur abaad rahiye! ❤️';
+});
 </script>
 </body>
 </html>
+```
