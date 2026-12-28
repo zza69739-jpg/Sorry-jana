@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Note of Gratitude & Support</title>
+<style>
+:root {
+--bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+--card-bg: rgba(255, 255, 255, 0.85);
+--text-color: #2c3e50;
+--accent-color: #ff6b81;
+--button-bg: #ff6b81;
+--button-hover: #ff4757;
+--shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.dark-theme {
+--bg-gradient: linear-gradient(135deg, #1e272e 0%, #0f1419 100%);
+--card-bg: rgba(30, 39, 46, 0.85);
+--text-color: #f1f2f6;
+--accent-color: #ff6b81;
+--button-bg: #ff6b81;
+--button-hover: #ff4757;
+--shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+transition: background 0.3s ease, color 0.3s ease;
+}
+
+body {
+background: var(--bg-gradient);
+color: var(--text-color);
+min-height: 100vh;
+display: flex;
+justify-content: center;
+align-items: center;
+padding: 20px;
+}
+
+.container {
+background: var(--card-bg);
+backdrop-filter: blur(10px);
+border-radius: 20px;
+box-shadow: var(--shadow);
+padding: 40px;
+max-width: 600px;
+width: 100%;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+
+.theme-toggle {
+position: absolute;
+top: 20px;
+right: 20px;
+background: none;
+border: none;
+font-size: 1.5rem;
+cursor: pointer;
+color: var(--text-color);
+}
+
+h1 {
+font-size: 2.2rem;
+margin-bottom: 20px;
+color: var(--accent-color);
+}
+
+p {
+font-size: 1.1rem;
+line-height: 1.6;
+margin-bottom: 30px;
+}
+
+.card-slider {
+min-height: 120px;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-bottom: 30px;
+font-style: italic;
+font-size: 1.2rem;
+padding: 0 20px;
+border-left: 4px solid var(--accent-color);
+border-right: 4px solid var(--accent-color);
+}
+
+.btn-group {
+display: flex;
+justify-content: center;
+gap: 15px;
+flex-wrap: wrap;
+}
+
+button.action-btn {
+background: var(--button-bg);
+color: white;
+border: none;
+padding: 12px 25px;
+font-size: 1rem;
+border-radius: 30px;
+cursor: pointer;
+box-shadow: 0 4px 15px rgba(255, 107, 129, 0.3);
+transition: transform 0.2s, background 0.2s;
+}
+
+button.action-btn:hover {
+background: var(--button-hover);
+transform: translateY(-2px);
+}
+
+.hug-counter {
+margin-top: 20px;
+font-size: 0.9rem;
+opacity: 0.8;
+}
+</style>
+</head>
+<body>
+<div class="container" id="mainContainer">
+<button class="theme-toggle" id="themeToggle" title="Toggle Theme">🌙</button>
+<h1>Thank You & You Got This!</h1>
+<p>This is a gentle reminder of how much your presence, kindness, and effort mean. Even on tough days, your strength is truly remarkable.</p>
+
+<div class="card-slider" id="quoteDisplay">
+"You are stronger than you know, braver than you feel, and loved more than you realize."
+</div>
+
+<div class="btn-group">
+<button class="action-btn" id="newQuoteBtn">Another Encouragement</button>
+<button class="action-btn" id="hugBtn">Send Virtual Hug 🫂</button>
+</div>
+
+<div class="hug-counter" id="hugCounter">Virtual hugs received: 0</div>
+</div>
+
+<script>
+const quotes = [
+""You are stronger than you know, braver than you feel, and loved more than you realize."",
+""Take a deep breath. It's just a bad day, not a bad life."",
+""Thank you for simply being you and bringing light into the world."",
+""Your mental health is a priority. Your happiness is an essential. Your self-care is a necessity."",
+""Small progress is still progress. Be proud of every step you take.""
+];
+
+let currentQuoteIndex = 0;
+let hugCount = 0;
+
+const quoteDisplay = document.getElementById('quoteDisplay');
+const newQuoteBtn = document.getElementById('newQuoteBtn');
+const hugBtn = document.getElementById('hugBtn');
+const hugCounter = document.getElementById('hugCounter');
+const themeToggle = document.getElementById('themeToggle');
+const mainContainer = document.getElementById('mainContainer');
+
+newQuoteBtn.addEventListener('click', () => {
+currentQuoteIndex = (currentQuoteIndex + 1) % quotes.length;
+quoteDisplay.style.opacity = 0;
+setTimeout(() => {
+quoteDisplay.textContent = quotes[currentQuoteIndex];
+quoteDisplay.style.opacity = 1;
+}, 200);
+});
+
+quoteDisplay.style.transition = 'opacity 0.2s ease';
+
+hugBtn.addEventListener('click', () => {
+hugCount++;
+hugCounter.textContent = `Virtual hugs received: ${hugCount}`;
+hugBtn.style.transform = 'scale(1.1)';
+setTimeout(() => {
+hugBtn.style.transform = 'scale(1)';
+}, 150);
+});
+
+themeToggle.addEventListener('click', () => {
+document.body.classList.toggle('dark-theme');
+if (document.body.classList.contains('dark-theme')) {
+themeToggle.textContent = '☀️';
+} else {
+themeToggle.textContent = '🌙';
+}
+});
+</script>
+</body>
+</html>
